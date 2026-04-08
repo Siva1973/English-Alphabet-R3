@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Kids Alphabet</title>
+    <style>
+        /* Cinematic & Kid-Friendly Styling */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+        body {
+            background: radial-gradient(circle at center, #0B0B2A, #1A1A4A, #4B0082);
+            font-family: 'Fredoka One', cursive, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            color: white;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 3.5em;
+            text-shadow: 0 0 10px #FF4500, 0 0 20px #FF4500, 4px 4px 0px #8B0000;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #FF4500, 0 0 20px #FF4500, 4px 4px 0px #8B0000; }
+            to { text-shadow: 0 0 20px #FFD700, 0 0 30px #FFD700, 4px 4px 0px #8B0000; }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            border-radius: 25px;
+            padding: 25px 15px;
+            box-shadow: 0px 10px 0px #aaaaaa, 0px 20px 25px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            top: 0;
+            border: 5px solid white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Colorful borders and shadows for different cards */
+        .card:nth-child(4n+1) { border-color: #FF3366; box-shadow: 0px 10px 0px #990033; }
+        .card:nth-child(4n+2) { border-color: #00CCFF; box-shadow: 0px 10px 0px #006699; }
+        .card:nth-child(4n+3) { border-color: #99FF33; box-shadow: 0px 10px 0px #339900; }
+        .card:nth-child(4n+4) { border-color: #FFCC00; box-shadow: 0px 10px 0px #CC6600; }
+
+        .card:active {
+            top: 10px;
+            box-shadow: 0px 0px 0px transparent;
+        }
+
+        .letter {
+            font-size: 4.5em;
+            margin: 0;
+            line-height: 1;
+            background: -webkit-linear-gradient(#FFD700, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.3));
+        }
+
+        .word {
+            font-size: 1.6em;
+            color: #333;
+            margin: 12px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .emoji-container {
+            font-size: 5.5em;
+            margin-top: 5px;
+            filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+
+        .card:hover .emoji-container {
+            transform: scale(1.15) rotate(5deg);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✨ Alphabet Cinema ✨</h1>
+    <div class="container" id="alphabet-container"></div>
+
+    <script>
+        // --- YOUR GITHUB AUDIO LINKS GO HERE ---
+        // Replace the "INSERT_GITHUB_LINK_HERE" text with your actual raw GitHub URL.
+        
+        const alphabetData = [
+            { letter: "A", word: "Apple", emoji: "🍎", songLink: "INSERT_GITHUB_LINK_HERE_A.mp3" },
+            { letter: "B", word: "Ball", emoji: "⚽", songLink: "INSERT_GITHUB_LINK_HERE_B.mp3" },
+            { letter: "C", word: "Cat", emoji: "🐱", songLink: "INSERT_GITHUB_LINK_HERE_C.mp3" },
+            { letter: "D", word: "Dog", emoji: "🐶", songLink: "INSERT_GITHUB_LINK_HERE_D.mp3" },
+            { letter: "E", word: "Elephant", emoji: "🐘", songLink: "INSERT_GITHUB_LINK_HERE_E.mp3" },
+            { letter: "F", word: "Fish", emoji: "🐟", songLink: "INSERT_GITHUB_LINK_HERE_F.mp3" },
+            { letter: "G", word: "Goat", emoji: "🐐", songLink: "INSERT_GITHUB_LINK_HERE_G.mp3" },
+            { letter: "H", word: "House", emoji: "🏠", songLink: "INSERT_GITHUB_LINK_HERE_H.mp3" },
+            { letter: "I", word: "Ice cream", emoji: "🍦", songLink: "INSERT_GITHUB_LINK_HERE_I.mp3" },
+            { letter: "J", word: "Jug", emoji: "🏺", songLink: "INSERT_GITHUB_LINK_HERE_J.mp3" },
+            { letter: "K", word: "Kite", emoji: "🪁", songLink: "INSERT_GITHUB_LINK_HERE_K.mp3" },
+            { letter: "L", word: "Lion", emoji: "🦁", songLink: "INSERT_GITHUB_LINK_HERE_L.mp3" },
+            { letter: "M", word: "Monkey", emoji: "🐒", songLink: "INSERT_GITHUB_LINK_HERE_M.mp3" },
+            { letter: "N", word: "Nest", emoji: "🪺", songLink: "INSERT_GITHUB_LINK_HERE_N.mp3" },
+            { letter: "O", word: "Orange", emoji: "🍊", songLink: "INSERT_GITHUB_LINK_HERE_O.mp3" },
+            { letter: "P", word: "Parrot", emoji: "🦜", songLink: "INSERT_GITHUB_LINK_HERE_P.mp3" },
+            { letter: "Q", word: "Queen", emoji: "👑", songLink: "INSERT_GITHUB_LINK_HERE_Q.mp3" },
+            { letter: "R", word: "Rabbit", emoji: "🐰", songLink: "INSERT_GITHUB_LINK_HERE_R.mp3" },
+            { letter: "S", word: "Sun", emoji: "☀️", songLink: "INSERT_GITHUB_LINK_HERE_S.mp3" },
+            { letter: "T", word: "Tiger", emoji: "🐯", songLink: "INSERT_GITHUB_LINK_HERE_T.mp3" },
+            { letter: "U", word: "Umbrella", emoji: "☂️", songLink: "INSERT_GITHUB_LINK_HERE_U.mp3" },
+            { letter: "V", word: "Van", emoji: "🚐", songLink: "INSERT_GITHUB_LINK_HERE_V.mp3" },
+            { letter: "W", word: "Watch", emoji: "⌚", songLink: "INSERT_GITHUB_LINK_HERE_W.mp3" },
+            { letter: "X", word: "Xylophone", emoji: "🎵", songLink: "INSERT_GITHUB_LINK_HERE_X.mp3" },
+            { letter: "Y", word: "Yak", emoji: "🐂", songLink: "INSERT_GITHUB_LINK_HERE_Y.mp3" },
+            { letter: "Z", word: "Zebra", emoji: "🦓", songLink: "INSERT_GITHUB_LINK_HERE_Z.mp3" }
+        ];
+
+        const container = document.getElementById('alphabet-container');
+        let currentAudio = null; // Keeps track of playing audio so they don't overlap
+
+        alphabetData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            card.innerHTML = `
+                <h2 class="letter">${item.letter}</h2>
+                <div class="word">${item.word}</div>
+                <div class="emoji-container">${item.emoji}</div>
+            `;
+
+            card.addEventListener('click', () => {
+                // 1. Stop any song that is currently playing
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+
+                // 2. Play the new song
+                if(item.songLink.includes("INSERT_GITHUB_LINK_HERE")) {
+                    alert("Developer Note: Don't forget to paste the GitHub URL for " + item.letter + " into the code!");
+                } else {
+                    currentAudio = new Audio(item.songLink);
+                    currentAudio.play().catch(e => {
+                        console.error("Audio failed to play. Check if the GitHub link is correct.", e);
+                        alert("Could not play audio. Is the GitHub link a 'Raw' link ending in .mp3?");
+                    });
+                }
+
+                // 3. Add a quick click animation
+                card.style.transform = 'scale(0.9)';
+                setTimeout(() => { card.style.transform = 'scale(1)'; }, 150);
+            });
+
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
